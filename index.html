@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ChemLab Pro - Suite Educativa</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav-wrap">
+      <div class="brand">
+        <img src="assets/logo.png" alt="ChemLab Logo" class="header-logo">
+        ChemLab Pro
+      </div>
+      <nav class="nav">
+        <a href="#lab-ph" class="nav-link">Lab pH</a>
+        <a href="#gases" class="nav-link">Gases</a>
+        <a href="#tools" class="nav-link">Herramientas</a>
+        <a href="#trivia" class="nav-link active">Trivia</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap main">
+    
+    <section id="lab-ph" class="hero hero-split">
+      <div>
+        <h1>Laboratorio de pH</h1>
+        <p class="lead">Simulación de reacciones ácido-base.</p>
+        
+        <div class="lab-controls">
+             <button class="lab-btn" onclick="medirPH('limon')">🍋 Limón</button>
+             <button class="lab-btn" onclick="medirPH('agua')">💧 Agua</button>
+             <button class="lab-btn" onclick="medirPH('jabon')">🧼 Jabón</button>
+             <button class="lab-btn" onclick="medirPH('lejia')">⚠️ Lejía</button>
+        </div>
+
+        <div id="lab-result" class="card result-box" style="margin-top: 20px; display:none;">
+            <h2 id="res-titulo" style="margin-top:0;">--</h2>
+            <div class="ph-indicator">
+                pH: <span id="res-ph">0</span> <span id="res-tipo" class="tag">--</span>
+            </div>
+        </div>
+      </div>
+
+      <div class="hero-card hero-img lab-display">
+        <div class="beaker-container">
+            <div id="liquid" class="liquid"></div>
+            <div class="beaker-css"></div> 
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section id="gases">
+        <div style="text-align:center; margin-bottom:30px;">
+            <h2>🎈 Simulador de Gases (Ley de Boyle)</h2>
+            <p class="muted">Aumenta la presión con el pistón y observa cómo disminuye el volumen.</p>
+        </div>
+        
+        <div class="gas-container">
+            <div class="gas-controls card">
+                <label>Presión ejercida (Pistón):</label>
+                <input type="range" id="pistonSlider" min="0" max="100" value="0" oninput="actualizarGas()">
+                <div class="gas-data">
+                    <p>Presión: <strong id="val-presion" style="color:var(--accent);">1.0</strong> atm</p>
+                    <p>Volumen: <strong id="val-volumen" style="color:var(--accent);">10.0</strong> L</p>
+                </div>
+            </div>
+            
+            <div class="cylinder-wrapper">
+                <div class="cylinder">
+                    <div id="piston" class="piston-head">⬇️</div>
+                    <div id="gas-area" class="gas-area">
+                        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="divider">
+
+    <section id="tools" class="grid-two">
+        
+        <article class="card">
+            <h3>⚖️ Calculadora de Masa Molar</h3>
+            <p class="muted small">Ingresa fórmula (Ej: H2O, CO2).</p>
+            <div class="searchbar">
+                <input id="inputFormula" type="text" placeholder="Ej: H2O" />
+                <button onclick="calcularMasa()" class="action-btn">Calcular</button>
+            </div>
+            <div id="masa-resultado" class="big-result">0.00 <span class="unit">g/mol</span></div>
+        </article>
+
+        <article class="card">
+            <h3>⚛️ Inspector de Elementos</h3>
+            <p class="muted small">Busca por símbolo (Ej: Fe, Au, O).</p>
+            <div class="searchbar">
+                <input id="inputElemento" type="text" placeholder="Símbolo..." maxlength="2" />
+                <button onclick="buscarElemento()" class="action-btn">Ver</button>
+            </div>
+            <div id="ficha-elemento" class="element-info-mini" style="display:none;">
+                <span id="el-symbol" class="symbol-badge">?</span>
+                <div>
+                    <strong id="el-name">Nombre</strong><br>
+                    <small class="muted">Masa: <span id="el-mass">0</span></small>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <hr class="divider">
+
+    <section id="trivia" style="text-align:center; max-width:700px; margin:0 auto;">
+        <h2>🧠 Trivia Química Express</h2>
+        <div class="card quiz-card">
+            <h3 id="quiz-question">Cargando...</h3>
+            <div id="quiz-options" class="quiz-options-grid">
+                </div>
+            <p id="quiz-feedback" class="quiz-msg"></p>
+            <button onclick="siguientePregunta()" class="lab-btn" style="margin-top:15px; width:100%;">Siguiente Pregunta ➡️</button>
+        </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-wrap">
+      <small>ChemLab Pro · Proyecto Escolar de Química</small>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
